@@ -1,0 +1,38 @@
+# Leonida Daily — n8n + Ollama
+# Usage (from the n8n/ folder):
+#   cp .env.example .env        # then fill in values
+#   docker compose up -d
+#   docker compose exec ollama ollama pull llama3.2:3b
+# n8n editor: http://localhost:5678
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest   # pin a version once things work
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"               # local only; put a reverse proxy with HTTPS in front on the server
+    env_file: .env
+    environment:
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-UTC}
+      - TZ=${GENERIC_TIMEZONE:-UTC}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678/}
+      - N8N_SECURE_COOKIE=${N8N_SECURE_COOKIE:-false}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/home/node/workflows   # handy for import/export
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    # No published port: only n8n talks to it, at http://ollama:11434
+
+volumes:
+  n8n_data:
+  ollama_data:
