@@ -1,4 +1,4 @@
-<img width="481" height="646" alt="image" src="https://github.com/user-attachments/assets/92798da7-fec5-4806-aee9-2a0296959f86" /># Leonida Buzz / The Leonida Daily — v1 Project Tracker
+# Leonida Buzz / The Leonida Daily — v1 Project Tracker
 
 Repo: `ak-ta-labs/leonida-daily` · Design reference: approved screenshot + `designHTML.html` / `styles.css`
 
