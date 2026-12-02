@@ -19,9 +19,12 @@ All weights and thresholds below live in **one place** in the n8n workflow (a si
 ### Popularity `P`
 
 ```
-per_hour = engagement / max(age_hours, 1)
+engagement = max(0, engagement)          # clamp: never negative, missing → 0
+per_hour   = engagement / max(age_hours, 1)
 P = min(1, log10(1 + per_hour) / log10(1 + REF))
 ```
+
+**Clamping:** a Reddit post's score (upvotes − downvotes) can be negative, and `log10` of a number ≤ 0 is undefined (it would give `NaN` or an error). So engagement is clamped to **0** before the formula. A missing or hidden counter (e.g. YouTube views disabled) also counts as 0. With engagement 0, `P = 0`: the item can still rank on relevance, recency and source weight, it just gets no popularity boost.
 
 | Platform | `engagement` | `REF` (per hour that counts as "max hype") |
 |---|---|---|
@@ -83,7 +86,7 @@ trend_pct = round((engagement_now − engagement_prev) / engagement_prev × 100)
 | Case | `trend_pct` |
 |---|---|
 | Item seen for the first time | `null` |
-| Previous engagement was 0 | `null` |
+| Previous engagement was 0 or less (after clamping) | `null` |
 | Web / RSS items (no engagement counter) | `null` |
 | Otherwise | whole number, can be negative |
 
@@ -91,7 +94,9 @@ Engagement snapshots are stored per run in Supabase (`leonida-prod`).
 
 *Why not change in score?* Recency drops every run, so almost every item's score would fall and show a negative trend. Engagement growth matches what "+14% Trend" means to a visitor.
 
-> Note: `data-contract.md` (C-01) currently describes `trend_pct` as change in score. It should be updated to "change in engagement since the previous run, see `docs/scoring.md`".
+Engagement used for trend is clamped the same way (`max(0, …)`), so a Reddit post going from −5 to +10 upvotes shows `null` (previous was 0 after clamping), not a misleading percentage.
+
+`data-contract.md` (C-01) describes `trend_pct` the same way.
 
 ---
 
