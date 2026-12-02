@@ -14,7 +14,7 @@ Changing this contract needs a PR approved by both the web owner and the pipelin
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `generated_at` | string (ISO 8601, UTC) | yes | When the run finished. Shown as "Last updated" |
-| `buzz` | BuzzItem[] | yes | Sorted by `rank` ascending. Max 50. May be empty |
+| `buzz` | BuzzItem[] | yes | Sorted by `rank` ascending. Max 50. Only items that passed the ranking filters (relevant, not older than 7 days — see `docs/scoring.md` §3). May be empty |
 | `dispatch` | DispatchItem[] | yes | Newest first. 3–5 items per run. May be empty |
 
 ---
@@ -24,7 +24,7 @@ Changing this contract needs a PR approved by both the web owner and the pipelin
 | Field | Type | Nullable | Source | Shown as |
 |---|---|---|---|---|
 | `id` | string | no | Built by n8n: `yt:<videoId>`, `rd:<postId>`, `web:<hash of URL>`. Stable across runs | Not shown (key) |
-| `rank` | integer ≥ 1 | no | Order by `score`, 1 = hottest. Unique, no gaps | `#01` badge |
+| `rank` | integer ≥ 1 | no | Set by the ranking rules in `docs/scoring.md` §3: by `score`, with tie-breaks and a max of 2 items per creator in the top 10 — so `rank` is not always strict `score` order. 1 = hottest. Unique, no gaps | `#01` badge |
 | `title` | string, max 140 chars | no | YouTube `snippet.title` · RSS `<title>` · Reddit `title` | Card title |
 | `creator` | string | no | YouTube `snippet.channelTitle` · RSS outlet name · Reddit author / subreddit | Name above title |
 | `category` | Category | no | LLM step (N-07), one value | Filter pills |
@@ -34,7 +34,7 @@ Changing this contract needs a PR approved by both the web owner and the pipelin
 | `thumbnail` | string (https) | **yes** | YouTube `snippet.thumbnails.medium.url` · RSS image if present | Card image. `null` → fallback image |
 | `duration` | string `"m:ss"` or `"h:mm:ss"` | **yes** | YouTube `contentDetails.duration` converted | Label on image. `null` → hidden |
 | `views` | integer ≥ 0 | **yes** | YouTube `statistics.viewCount`. `null` for RSS and Reddit | "48.2k Views". `null` → hidden |
-| `trend_pct` | number | **yes** | `(score − previous score) / previous score × 100`, rounded to whole number. `null` on first sighting | "+14% Trend" / "−3% Trend". `null` → "New" or hidden |
+| `trend_pct` | number | **yes** | Change in engagement (YouTube views / Reddit upvotes) since the previous run, in %, rounded to a whole number — see `docs/scoring.md` §4. `null` on first sighting, when previous engagement was 0, and for web/RSS items | "+14% Trend" / "−3% Trend". `null` → "New" or hidden |
 | `verified` | boolean | no | Rule defined in `docs/scoring.md` (C-03) | "VERIFIED BUZZ" badge when `true` |
 | `score` | number 0–100 | no | Formula in `docs/scoring.md` (C-03) | Not shown |
 | `published_at` | string (ISO 8601, UTC) | no | YouTube `snippet.publishedAt` · RSS `pubDate` · Reddit `created_utc` | Optional "2h ago" |
