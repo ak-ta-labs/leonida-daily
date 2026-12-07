@@ -32,14 +32,14 @@ Repo: `ak-ta-labs/leonida-daily` · Design reference: approved screenshot + `des
 | S-01 | Scaffold repo: `web/`, `n8n/`, `docs/`, root `README.md`, `.gitignore`, `.editorconfig` | Alexandra | Tornike | — | ✅ |
 | S-02 | Branch protection on `main`, PR template, issue labels (`web`, `n8n`, `docs`, `bug`, `v2`) | Tornike | Alexandra | S-01 | ✅ |
 | S-03 | Pick web hosting (GitHub Pages / Netlify / Vercel) with preview deploys per PR | Alexandra | Tornike | S-01 | 🟦 |
-| S-04 | Pick n8n hosting (n8n Cloud vs self-hosted Docker) and storage for seen-items + history (Google Sheet vs Supabase) — write decision in `docs/decisions.md` | Tornike | Alexandra | — | 🟦|
-| S-05 | Set up credentials in n8n: LLM API key, YouTube Data API key, GitHub/storage token | Tornike | — | S-04 | 🟦  |
+| S-04 | Pick n8n hosting (n8n Cloud vs self-hosted Docker) and storage for seen-items + history (Google Sheet vs Supabase) — write decision in `docs/decisions.md` | Tornike | Alexandra | — | ✅|
+| S-05 | Set up credentials in n8n: LLM API key, YouTube Data API key, GitHub/storage token | Tornike | — | S-04 | 🟨
 
 ## Phase 1 — Contracts & rules (everything downstream builds on these)
 
 | ID | Task | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| C-01 | **Data contract** `docs/data-contract.md` + `web/data/feed.sample.json`. Buzz item: `id, rank, title, creator, category, tags[], platform, url, thumbnail, duration, views, trend_pct, verified, score, published_at`. Dispatch item: `id, headline, blurb, label, created_at`. Feed root: `generated_at, buzz[], dispatch[]` | Tornike | Alexandra | — | ⬜ |
+| C-01 | **Data contract** `docs/data-contract.md` + `web/data/feed.sample.json`. Buzz item: `id, rank, title, creator, category, tags[], platform, url, thumbnail, duration, views, trend_pct, verified, score, published_at`. Dispatch item: `id, headline, blurb, label, created_at`. Feed root: `generated_at, buzz[], dispatch[]` | Tornike | Alexandra | — | ✅ |
 | C-02 | **Category taxonomy**: Clips · Meta/Tips · Patch/News · Community → tag names + colors (Community has no color in current CSS — add one) | Alexandra | Tornike | — | ⬜ |
 | C-03 | **Scoring spec** `docs/scoring.md`: hype score inputs (recency decay, views/engagement, source weight, LLM relevance), what "VERIFIED BUZZ" means, how `trend_pct` is computed between runs | Tornike | Alexandra | C-01 | ⬜ |
 | C-04 | **Satire guidelines** `docs/satire-guidelines.md`: tone, always fictional, no real creators/people as targets, no real tragedies, mandatory "SATIRICAL PARODY" label, disclaimer copy | Alexandra | Tornike | — | ⬜ |

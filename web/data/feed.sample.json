@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-01T06:00:00Z",
+  "buzz": [
+    {
+      "id": "yt:EXAMPLE01",
+      "rank": 1,
+      "title": "The Malibu Club Heist: A Definitive Breakdown",
+      "creator": "ViceCitySam",
+      "category": "meta_tips",
+      "tags": ["meta_tips", "clips"],
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE01",
+      "thumbnail": "https://ak-ta-labs.github.io/leonida-daily/assets/club.jpg",
+      "duration": "11:32",
+      "views": 48200,
+      "trend_pct": 14,
+      "verified": true,
+      "score": 92.4,
+      "published_at": "2026-11-30T18:20:00Z"
+    },
+    {
+      "id": "yt:EXAMPLE02",
+      "rank": 2,
+      "title": "Analyzing the Sub-3 Minute Freeway Run Route",
+      "creator": "Leonida_Gamer",
+      "category": "clips",
+      "tags": ["clips"],
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE02",
+      "thumbnail": "https://ak-ta-labs.github.io/leonida-daily/assets/boat.jpg",
+      "duration": "12:49",
+      "views": 1800,
+      "trend_pct": 8,
+      "verified": true,
+      "score": 85.1,
+      "published_at": "2026-11-30T21:05:00Z"
+    },
+    {
+      "id": "web:3f9a1c2e",
+      "rank": 3,
+      "title": "Rockstar Confirms New Details About Leonida's Wildlife",
+      "creator": "PC Gamer",
+      "category": "patch_news",
+      "tags": ["patch_news"],
+      "platform": "web",
+      "url": "https://example.com/news/leonida-wildlife-details",
+      "thumbnail": null,
+      "duration": null,
+      "views": null,
+      "trend_pct": null,
+      "verified": true,
+      "score": 81.7,
+      "published_at": "2026-12-01T04:10:00Z"
+    },
+    {
+      "id": "yt:EXAMPLE03",
+      "rank": 4,
+      "title": "Mapping Leonida's Hidden Gator Encounters",
+      "creator": "OceanDriveTV",
+      "category": "meta_tips",
+      "tags": ["meta_tips", "community"],
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE03",
+      "thumbnail": "https://ak-ta-labs.github.io/leonida-daily/assets/flamingo.jpg",
+      "duration": "1:04:15",
+      "views": 5300,
+      "trend_pct": -3,
+      "verified": false,
+      "score": 74.0,
+      "published_at": "2026-11-29T15:40:00Z"
+    },
+    {
+      "id": "rd:abc123",
+      "rank": 5,
+      "title": "Community theory: every billboard in Vice City hides a mission hint",
+      "creator": "r/GTA6",
+      "category": "community",
+      "tags": ["community"],
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/GTA6/comments/abc123/example_post/",
+      "thumbnail": null,
+      "duration": null,
+      "views": null,
+      "trend_pct": 22,
+      "verified": false,
+      "score": 68.9,
+      "published_at": "2026-11-30T10:15:00Z"
+    },
+    {
+      "id": "yt:EXAMPLE04",
+      "rank": 6,
+      "title": "Every Car Spotted in the Trailers So Far",
+      "creator": "Leonida_Gamer",
+      "category": "clips",
+      "tags": ["clips", "community"],
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE04",
+      "thumbnail": "https://ak-ta-labs.github.io/leonida-daily/assets/yacht.jpg",
+      "duration": "8:07",
+      "views": 0,
+      "trend_pct": null,
+      "verified": false,
+      "score": 55.3,
+      "published_at": "2026-12-01T05:30:00Z"
+    }
+  ],
+  "dispatch": [
+    {
+      "id": "dsp-2026120106-1",
+      "headline": "BREAKING: Local Man Attempts to 'Fray' Gators Using Only a Vintage Cast-Iron Skillet",
+      "blurb": "Witnesses describe the confrontation as 'brave, loud, and mostly about the skillet.' The gator declined to comment.",
+      "label": "SATIRICAL PARODY",
+      "created_at": "2026-12-01T06:00:00Z"
+    },
+    {
+      "id": "dsp-2026120106-2",
+      "headline": "Leonida Highway Patrol Proposes Deputizing Jet Skis to Combat Swamp Speeders",
+      "blurb": "Officials say the jet skis passed the fitness test but failed the paperwork.",
+      "label": "SATIRICAL PARODY",
+      "created_at": "2026-12-01T06:00:00Z"
+    },
+    {
+      "id": "dsp-2026120106-3",
+      "headline": "City Council Debating Whether 'Shedding Gators' Counts as a Natural Disaster",
+      "blurb": "The motion stalled after a council member asked who exactly would be sweeping up.",
+      "label": "SATIRICAL PARODY",
+      "created_at": "2026-12-01T06:00:00Z"
+    }
+  ]
+}
