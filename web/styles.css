@@ -552,3 +552,10 @@ body{background:radial-gradient(ellipse at top,#23132c 0,transparent 45%),var(--
   color: #C084FC;
   border: 1px solid rgba(192, 132, 252, 0.3);
 }
+/* Smooth anchor navigation */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,288 @@
+// W-01: Dynamic Frontend
+"use strict";
+
+const FEED_URL = "./data/feed.sample.json";
+
+const CATEGORY_MAP = {
+    clips: {
+        label: "Clips",
+        cssClass: "tag-clips"
+    },
+    meta_tips: {
+        label: "Meta/Tips",
+        cssClass: "tag-meta"
+    },
+    patch_news: {
+        label: "Patch/News",
+        cssClass: "tag-news"
+    },
+    community: {
+        label: "Community",
+        cssClass: "tag-community"
+    }
+};
+
+// DOM references
+
+const buzzList = document.getElementById("buzz-list");
+const dispatchList = document.getElementById("dispatch-list");
+const buzzStatus = document.getElementById("buzz-status");
+const dispatchStatus = document.getElementById("dispatch-status");
+
+// Safe DOM element creation
+
+function createElement(tag, className = "", text = "") {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    element.textContent = text;
+
+    return element;
+}
+
+// Allow only HTTPS external URLs
+
+function safeUrl(value) {
+    try {
+        const url = new URL(value);
+
+        return url.protocol === "https:"
+            ? url.href
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+// Buzz rendering
+
+function createBuzzCard(item) {
+    const card = createElement("article", "rank-card");
+
+    // Rank
+
+    const rank = createElement(
+        "div",
+        "rank-badge",
+        `#${String(item.rank).padStart(2, "0")}`
+    );
+
+    // Thumbnail
+
+    const thumbnail = createElement("div", "thumb-wrap");
+
+    const imageUrl = safeUrl(item.thumbnail);
+
+    if (imageUrl) {
+        const image = document.createElement("img");
+
+        image.src = imageUrl;
+        image.alt = "";
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+
+        image.addEventListener("error", () => {
+            image.remove();
+        });
+
+        thumbnail.appendChild(image);
+    }
+
+    if (item.duration !== null && item.duration) {
+        thumbnail.appendChild(
+            createElement(
+                "span",
+                "duration-tag",
+                item.duration
+            )
+        );
+    }
+
+    // Main content
+
+    const content = createElement("div", "card-main");
+
+    const creator = createElement(
+        "p",
+        "creator-name",
+        item.creator
+    );
+
+    const title = createElement(
+        "h3",
+        "card-title",
+        item.title
+    );
+
+    title.title = item.title;
+
+    const tags = createElement("div", "card-tags");
+
+    for (const key of item.tags || []) {
+        if (!Object.hasOwn(CATEGORY_MAP, key)) continue;
+
+        const category = CATEGORY_MAP[key];
+
+        tags.appendChild(
+            createElement(
+                "span",
+                `tag ${category.cssClass}`,
+                category.label
+            )
+        );
+    }
+
+    content.append(creator, title, tags);
+
+    // Source link
+
+    const sourceUrl = safeUrl(item.url);
+
+    if (sourceUrl) {
+        const sourceLink = createElement(
+            "a",
+            "source-link",
+            "Source Link ↗"
+        );
+
+        sourceLink.href = sourceUrl;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+
+        content.appendChild(sourceLink);
+    }
+
+    card.append(rank, thumbnail, content);
+
+    return card;
+}
+
+function renderBuzz(items) {
+    buzzList.replaceChildren();
+
+    if (items.length === 0) {
+        buzzStatus.textContent = "No buzz items available.";
+        return;
+    }
+
+    const sortedItems = [...items].sort(
+        (a, b) => a.rank - b.rank
+    );
+
+    const fragment = document.createDocumentFragment();
+
+    for (const item of sortedItems) {
+        fragment.appendChild(createBuzzCard(item));
+    }
+
+    buzzList.appendChild(fragment);
+    buzzStatus.textContent = "";
+}
+
+// Dispatch rendering
+
+function createDispatchItem(item) {
+    const article = createElement(
+        "article",
+        "dispatch-item"
+    );
+
+    const label = createElement(
+        "span",
+        "badge-satire",
+        "SATIRICAL PARODY"
+    );
+
+    const headline = createElement(
+        "h3",
+        "",
+        item.headline
+    );
+
+    const blurb = createElement(
+        "p",
+        "",
+        item.blurb
+    );
+
+    article.append(label, headline, blurb);
+
+    return article;
+}
+
+function renderDispatch(items) {
+    dispatchList.replaceChildren();
+
+    // Mandatory editorial rule from C-04
+
+    const validItems = items.filter(
+        item => item.label === "SATIRICAL PARODY"
+    );
+
+    if (validItems.length === 0) {
+        dispatchStatus.textContent =
+            "No dispatch stories available.";
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    for (const item of validItems) {
+        fragment.appendChild(createDispatchItem(item));
+    }
+
+    dispatchList.appendChild(fragment);
+    dispatchStatus.textContent = "";
+}
+
+// Feed loading
+
+async function loadFeed() {
+    try {
+        const response = await fetch(FEED_URL);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const feed = await response.json();
+
+        // Basic feed structure validation
+
+        if (
+            !feed ||
+            typeof feed.generated_at !== "string" ||
+            !Array.isArray(feed.buzz) ||
+            !Array.isArray(feed.dispatch)
+        ) {
+            throw new Error("Invalid feed structure");
+        }
+
+        renderBuzz(feed.buzz);
+        renderDispatch(feed.dispatch);
+
+        console.info("Feed loaded successfully", {
+            buzz: feed.buzz.length,
+            dispatch: feed.dispatch.length
+        });
+
+    } catch (error) {
+        console.error("Feed loading failed:", error);
+
+        buzzList.replaceChildren();
+        dispatchList.replaceChildren();
+
+        buzzStatus.textContent =
+            "Unable to load rankings.";
+
+        dispatchStatus.textContent =
+            "Unable to load dispatch.";
+    }
+}
+
+// Application entry point
+
+loadFeed();
