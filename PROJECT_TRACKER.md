@@ -40,7 +40,7 @@ Repo: `ak-ta-labs/leonida-daily` · Design reference: approved screenshot + `des
 | ID | Task | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
 | C-01 | **Data contract** `docs/data-contract.md` + `web/data/feed.sample.json`. Buzz item: `id, rank, title, creator, category, tags[], platform, url, thumbnail, duration, views, trend_pct, verified, score, published_at`. Dispatch item: `id, headline, blurb, label, created_at`. Feed root: `generated_at, buzz[], dispatch[]` | Tornike | Alexandra | — | ✅ |
-| C-02 | **Category taxonomy**: Clips · Meta/Tips · Patch/News · Community → tag names + colors (Community has no color in current CSS — add one) | Alexandra | Tornike | — | ⬜ |
+| C-02 | **Category taxonomy**: Clips · Meta/Tips · Patch/News · Community → tag names + colors (Community has no color in current CSS — add one) | Alexandra | Tornike | — | 🟦 |
 | C-03 | **Scoring spec** `docs/scoring.md`: hype score inputs (recency decay, views/engagement, source weight, LLM relevance), what "VERIFIED BUZZ" means, how `trend_pct` is computed between runs | Tornike | Alexandra | C-01 | ✅ |
 | C-04 | **Satire guidelines** `docs/satire-guidelines.md`: tone, always fictional, no real creators/people as targets, no real tragedies, mandatory "SATIRICAL PARODY" label, disclaimer copy | Alexandra | Tornike | — | ⬜ |
 | C-05 | **Source list** `docs/sources.md`: verified RSS URLs (PC Gamer, GameSpot, Polygon, Eurogamer), Rockstar Newswire, YouTube search terms/channels, community source (e.g. r/GTA6), GTA VI keyword filter list | Alexandra | Tornike | — | ⬜ |
