@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leonida Buzz — GTA VI Community Rankings</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="buzz.js" defer></script>
+</head>
+
+<body>
+
+    <header class="masthead">
+        <div>
+            <a class="brand-logo" href="index.html">
+                LEONIDA <span>DAILY</span>
+            </a>
+            <p class="tagline">The State of Absurdity</p>
+        </div>
+
+        <div class="edition">
+            LEONIDA, USA<br>
+            Unofficial fan project
+        </div>
+    </header>
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link active" href="buzz.html" aria-current="page">
+        GTA VI Buzz
+    </a>
+</nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <p class="satire-note">
+            DEMO EDITION — Buzz entries use illustrative sample data.
+            Dispatch stories are fictional satire.
+        </p>
+    </div>
+
+    <main class="container layout-grid">
+
+        <section id="rankings" aria-labelledby="buzz-title">
+
+            <div class="hero-header">
+                <h1 id="buzz-title">Leonida Buzz</h1>
+                <p class="subtitle">
+                    GTA VI community and creator rankings
+                </p>
+            </div>
+
+            <div class="section-controls">
+                <h2>Trending Now</h2>
+            </div>
+
+            <p id="buzz-status" role="status">
+                Loading rankings...
+            </p>
+
+            <div id="buzz-list" class="ranking-list"></div>
+
+        </section>
+
+        <aside class="sidebar">
+
+            <section id="dispatch"
+                     class="dispatch-panel"
+                     aria-labelledby="dispatch-title">
+
+                <div class="dispatch-title-wrap">
+                    <h2 id="dispatch-title"
+                        class="dispatch-masthead">
+                        The Leonida Daily Dispatch
+                    </h2>
+                    <span class="badge-satire">SATIRE</span>
+                </div>
+
+                <p class="dispatch-disclaimer">
+                    The Leonida Daily is a fictional satirical
+                    publication. All Dispatch stories are invented
+                    for entertainment and do not report real events.
+                </p>
+
+                <p id="dispatch-status" role="status">
+                    Loading dispatch...
+                </p>
+
+                <div id="dispatch-list" class="dispatch-list"></div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <strong>LEONIDA <span>DAILY</span></strong>
+
+        <span>
+            Unofficial fan project. Not affiliated with,
+            endorsed by, or sponsored by Rockstar Games
+            or Take-Two Interactive.
+        </span>
+    </footer>
+
+</body>
+</html>

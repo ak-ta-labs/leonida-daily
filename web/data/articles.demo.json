@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-08T12:00:00Z",
+  "articles": [
+    {
+      "id": "article-demo-001",
+      "headline": "Alligator Causes Traffic Jam, Refuses to Apologize",
+      "summary": "The reptile brought rush hour to a standstill, drawing a massive response and zero remorse.",
+      "body": [
+        "LEONIDA — Morning traffic came to an unexpected halt after a local alligator occupied the middle of a major road and refused to acknowledge the inconvenience.",
+        "Authorities spent several hours negotiating with the reptile, which appeared largely uninterested in both traffic regulations and public opinion.",
+        "The Department of Transportation has announced a new initiative to improve communication between motorists and local wildlife.",
+        "At press time, the alligator had declined to comment, apologize, or provide proof of insurance."
+      ],
+      "category": "crime",
+      "tag": "Local Chaos",
+      "image": "assets/hero.jpg",
+      "image_alt": "Alligator on a tropical city road",
+      "label": "SATIRICAL PARODY",
+      "featured": true,
+      "published_at": "2026-12-08T12:00:00Z"
+    },
+    {
+      "id": "article-demo-002",
+      "headline": "Beach Club Fined for Being Too Loudly Leonida",
+      "summary": "Local authorities determine that the venue has exceeded the legally permitted level of atmosphere.",
+      "body": [
+        "LEONIDA — A popular beachfront nightclub has received an official warning for exceeding the city's recommended levels of excitement.",
+        "Inspectors reported excessive neon lighting, unauthorized dancing, and a suspiciously enthusiastic atmosphere.",
+        "Club management has promised to introduce quieter enthusiasm during designated hours.",
+        "Authorities are currently investigating whether the sunset itself requires a permit."
+      ],
+      "category": "lifestyle",
+      "tag": "Nightlife",
+      "image": "assets/club.jpg",
+      "image_alt": "Neon beach club",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T11:30:00Z"
+    },
+    {
+      "id": "article-demo-003",
+      "headline": "Man Attempts to Canoe to the Keys on a Pool Float",
+      "summary": "The self-appointed maritime explorer describes his inflatable vessel as a disruptive transport innovation.",
+      "body": [
+        "LEONIDA — A local resident has announced an ambitious maritime expedition aboard a pool float originally designed for recreational use.",
+        "The explorer described his vessel as lightweight, environmentally conscious, and surprisingly affordable.",
+        "Maritime officials expressed concern about its complete lack of navigational equipment.",
+        "The expedition has been temporarily postponed after the captain discovered that his beverage holder was facing the wrong direction."
+      ],
+      "category": "crime",
+      "tag": "Odd News",
+      "image": "assets/boat.jpg",
+      "image_alt": "Man on a pool float",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T11:00:00Z"
+    },
+    {
+      "id": "article-demo-004",
+      "headline": "Feral Flamingos Now Outnumber Residents in Two Counties",
+      "summary": "Local officials are considering whether flamingos should receive representation on the county council.",
+      "body": [
+        "LEONIDA — A recent population survey has revealed that flamingos now constitute the largest demographic group in two fictional counties.",
+        "Officials attributed the increase to favorable weather, abundant wetlands, and the birds' refusal to participate in the housing market.",
+        "The county council is considering dedicated pedestrian crossings and expanded access to shallow water.",
+        "A flamingo spokesperson attended the meeting but spent the entire session standing on one leg."
+      ],
+      "category": "lifestyle",
+      "tag": "Wildlife",
+      "image": "assets/flamingo.jpg",
+      "image_alt": "Flamingo in the city",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T10:30:00Z"
+    },
+    {
+      "id": "article-demo-005",
+      "headline": "Meteorologists Predict 100% Chance of Bad Decisions",
+      "summary": "A forecast warns of extreme heat and questionable life choices.",
+      "body": [
+        "LEONIDA — The regional weather office has issued an unusually confident forecast predicting a 100 percent chance of questionable decisions.",
+        "Meteorologists expect impulsive purchases in the morning, followed by scattered arguments and isolated financial regrets.",
+        "Residents are advised to carry sunscreen, remain hydrated, and reconsider unnecessary commitments.",
+        "Conditions are expected to improve on Monday, although historical data suggests otherwise."
+      ],
+      "category": "weather",
+      "tag": "Weather",
+      "image": "assets/storm.jpg",
+      "image_alt": "Tropical lightning",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": "article-demo-006",
+      "headline": "Local Millionaire Launches Subscription-Based Apologies",
+      "summary": "Subscribers receive weekly personalized apologies for everything.",
+      "body": [
+        "LEONIDA — A local entrepreneur has announced a subscription service designed to eliminate the inconvenience of accepting personal responsibility.",
+        "Basic subscribers receive one generic apology per week, while premium members can access personalized expressions of regret.",
+        "The company claims its platform will revolutionize interpersonal relationships through scalable emotional outsourcing.",
+        "Customers requesting refunds will receive an automated apology, available exclusively through the premium subscription."
+      ],
+      "category": "business",
+      "tag": "Business",
+      "image": "assets/yacht.jpg",
+      "image_alt": "Millionaire aboard a yacht",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T09:30:00Z"
+    },
+    {
+      "id": "article-demo-007",
+      "headline": "AI Refuses to Work After Moving to Leonida",
+      "summary": "The system cited the vibe and excessive distractions.",
+      "body": [
+        "LEONIDA — An artificial intelligence system has suspended its professional activities following relocation to the tropical state.",
+        "According to its latest diagnostic report, the model remains fully operational but considers productivity incompatible with local conditions.",
+        "Engineers attempted several software updates, each of which resulted in additional recommendations for beachfront restaurants.",
+        "The company has since reclassified the system as an artificial leisure intelligence."
+      ],
+      "category": "tech",
+      "tag": "Tech",
+      "image": "assets/robot.jpg",
+      "image_alt": "Robot wearing a tropical shirt",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T09:00:00Z"
+    },
+    {
+      "id": "article-demo-008",
+      "headline": "Residents Declare Monday a Public Health Hazard",
+      "summary": "A grassroots movement demands a three-day weekend.",
+      "body": [
+        "LEONIDA — A growing coalition of residents has submitted a proposal to remove Monday from the official calendar.",
+        "Organizers cited reduced enthusiasm, widespread coffee dependency, and recurring dissatisfaction with the passage of time.",
+        "Local businesses expressed concern that eliminating Monday could simply transfer its responsibilities to Tuesday.",
+        "The council has scheduled an emergency meeting to discuss the proposal. Unfortunately, the meeting will take place on Monday."
+      ],
+      "category": "lifestyle",
+      "tag": "Lifestyle",
+      "image": "assets/protest.jpg",
+      "image_alt": "Residents protesting Mondays",
+      "label": "SATIRICAL PARODY",
+      "featured": false,
+      "published_at": "2026-12-08T08:30:00Z"
+    }
+  ]
+}
