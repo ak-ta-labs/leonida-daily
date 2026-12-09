@@ -566,3 +566,56 @@ body{background:radial-gradient(ellipse at top,#23132c 0,transparent 45%),var(--
     border-color: #FF328E;
     box-shadow: 0 0 16px rgba(255, 50, 142, 0.35);
 }
+/* ========================================
+   W-03: Ranking card metrics
+   ======================================== */
+
+.metric-views {
+    white-space: nowrap;
+}
+
+.metric-trend.trend-positive {
+    color: var(--accent-teal);
+}
+
+.metric-trend.trend-negative {
+    color: #FF7585;
+}
+
+.metric-trend.trend-neutral {
+    color: var(--text-muted);
+}
+
+.metric-top {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+    .metric-top {
+        justify-content: flex-start;
+    }
+}
+/* W-03: Ranking card layout fix */
+
+.rank-card .card-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    .rank-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .rank-card .card-main,
+    .rank-card .card-metrics {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .rank-card .card-metrics {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
