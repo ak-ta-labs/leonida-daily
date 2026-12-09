@@ -199,7 +199,7 @@ function renderArticleCard(card, article) {
 async function loadArticles() {
     try {
         const response = await fetch(
-            "./data/articles.sample.json",
+            "./data/articles.demo.json",
             { cache: "no-cache" }
         );
 
@@ -266,11 +266,9 @@ async function loadArticles() {
             );
         });
 
-        // Refresh the existing search and category filter
+        // Notify the newspaper UI that articles are ready
 
-        if (typeof filter === "function") {
-            filter();
-        }
+        document.dispatchEvent(new Event("articles:loaded"));
 
         console.info("Newspaper articles rendered:", {
             featured: 1,

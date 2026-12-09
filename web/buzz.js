@@ -184,6 +184,20 @@ function renderBuzz(items) {
 
 // Dispatch rendering
 
+function isValidDispatch(item) {
+    return (
+        item !== null &&
+        typeof item === "object" &&
+        item.label === "SATIRICAL PARODY" &&
+        typeof item.headline === "string" &&
+        item.headline.trim().length > 0 &&
+        item.headline.length <= 120 &&
+        typeof item.blurb === "string" &&
+        item.blurb.trim().length > 0 &&
+        item.blurb.length <= 240
+    );
+}
+
 function createDispatchItem(item) {
     const article = createElement(
         "article",
@@ -216,11 +230,9 @@ function createDispatchItem(item) {
 function renderDispatch(items) {
     dispatchList.replaceChildren();
 
-    // Mandatory editorial rule from C-04
+    // Validate Dispatch items against the data contract
 
-    const validItems = items.filter(
-        item => item.label === "SATIRICAL PARODY"
-    );
+    const validItems = items.filter(isValidDispatch);
 
     if (validItems.length === 0) {
         dispatchStatus.textContent =

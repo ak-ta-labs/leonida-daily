@@ -93,3 +93,22 @@ Credentials live **only** inside n8n (encrypted with `N8N_ENCRYPTION_KEY`) and i
 | Notifications | Telegram / email (TBD) | N-13 | Added with the error workflow |
 
 Each developer creates their own keys for local use. Keys for the self-hosted server are created by the pipeline owner and are not shared in chat or email.
+
+---
+
+## D-06 — Newspaper demo content (W-01)
+
+**Decision:** Keep `web/data/articles.demo.json` as a
+frontend-only demo content source for the newspaper.
+
+**Why:** Preserve the approved newspaper design and
+demonstrate dynamic rendering of full-length articles
+without changing the existing data contract.
+
+**Scope:** This file contains fictional demonstration
+content and is not produced by the n8n pipeline.
+The agreed production feed contract remains unchanged.
+
+**Revisit if:** Full-length newspaper articles are
+approved for backend integration through a separate
+data contract PR.
