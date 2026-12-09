@@ -22,11 +22,19 @@ not independently verified individual claims.
 
 | Source | URL | Ingestion |
 |---|---|---|
-| Rockstar Newswire | https://www.rockstargames.com/newswire | Web |
+| Rockstar Newswire | https://www.rockstargames.com/newswire | Web (optional for v1) |
 | Rockstar Games YouTube | https://www.youtube.com/@RockstarGames | YouTube Data API |
 
-Newswire ingestion method must be validated
-before enabling production collection.
+Newswire is an optional source for v1.
+
+Enable ingestion only after a reliable and compliant
+collection method has been validated.
+
+If Newswire ingestion is unavailable, skip it and
+continue processing other sources.
+
+Rockstar's official YouTube channel remains the
+primary official source for v1.
 
 ## 3. Trusted RSS sources — Tier B
 
@@ -55,20 +63,28 @@ Use YouTube Data API for metadata collection.
 
 - Rockstar Games: @RockstarGames
 
-### Proposed verified creators — Tier B
+### Selected verified creators — Tier B
 
 | Creator | Channel reference | Focus |
 |---|---|---|
 | GTA Series Videos | @GTASeriesVideos | Gameplay, guides |
-| TGG | UC72PuhDwKtZ5MikpGNhPAtA | News, guides |
+| TGG | @TGG | News, guides |
 | Digital Foundry | @DigitalFoundry | Technical analysis |
 | GhillieMaster | @GhillieMaster | Mechanics, updates |
 
-Creator approval and channel identity must be confirmed
-before enabling Tier B verification.
+The initial Tier B creator list consists of these
+four channels, subject to reviewer approval.
 
-Resolve handles to stable channel IDs during setup.
-Store approved IDs in a static allowlist.
+Resolve and validate channel references against
+stable YouTube channel IDs during N-03.
+
+Store confirmed channel IDs in a static allowlist.
+
+Enable Tier B verification only after channel
+identity has been confirmed.
+
+All Tier B creators must pass the primary
+keyword filter before LLM classification.
 
 Never verify a creator by display name alone.
 
@@ -158,9 +174,26 @@ Use appropriate word boundaries to avoid false matches.
 
 Secondary keywords alone do not establish relevance.
 
-For dedicated GTA VI sources or GTA VI-specific
-search results, allow candidates without an explicit
-primary keyword to proceed to relevance evaluation.
+### Keyword bypass allowlist
+
+Only explicitly approved GTA VI-only sources may
+bypass the primary keyword filter.
+
+Initial allowlist:
+- Reddit: r/GTA6
+
+All other sources must contain at least one primary
+keyword before proceeding to LLM classification.
+
+This requirement also applies to:
+- YouTube discovery search results.
+- Rockstar Games' official YouTube channel.
+- Tier B and Tier C YouTube creators.
+- Trusted RSS outlets.
+- Rockstar Newswire.
+
+The bypass does not exempt items from freshness,
+deduplication or LLM relevance checks.
 
 Unrelated GTA titles and other Rockstar games
 must not enter the final feed.
