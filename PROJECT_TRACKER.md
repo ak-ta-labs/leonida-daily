@@ -69,7 +69,7 @@ Repo: `ak-ta-labs/leonida-daily` · Design reference: approved screenshot + `des
 | ID | Task | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
 | W-01 | Turn Gemini HTML/CSS into `web/` (`index.html`, `styles.css`, `app.js`); remove hard-coded cards, render from `feed.sample.json` | Alexandra | Tornike | C-01 | 🟦 |
-| W-02 | Top bar: logo, nav (Rankings, The Dispatch anchor; Creators/Analysis hidden or "soon" for v1), search, right-side icons (missing in current CSS) | Alexandra | Tornike | W-01 | ⬜ |
+| W-02 | Top bar: logo, nav (Rankings, The Dispatch anchor; Creators/Analysis hidden or "soon" for v1), search, right-side icons (missing in current CSS) | Alexandra | Tornike | W-01 | 🟦 |
 | W-03 | Rank card: badge, thumbnail + duration, creator, title, tags, platform label, views, verified badge, trend %, source link (new tab, `rel="noopener"`) | Alexandra | Tornike | W-01, C-02 | ⬜ |
 | W-04 | Filter pills as real `<button>`s with `aria-pressed`, filtering by category, state kept in URL hash | Alexandra | Tornike | W-03 | ⬜ |
 | W-05 | Search: client-side filter by title + creator | Alexandra | Tornike | W-03 | ⬜ |
