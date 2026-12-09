@@ -559,3 +559,10 @@ body{background:radial-gradient(ellipse at top,#23132c 0,transparent 45%),var(--
     scroll-behavior: smooth;
   }
 }
+
+/* W-02: Dispatch anchor feedback */
+
+#dispatch:target {
+    border-color: #FF328E;
+    box-shadow: 0 0 16px rgba(255, 50, 142, 0.35);
+}

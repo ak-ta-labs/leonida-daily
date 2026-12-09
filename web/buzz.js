@@ -295,6 +295,36 @@ async function loadFeed() {
     }
 }
 
+// W-02: Synchronize navigation with URL hash
+
+function updateActiveNavigation() {
+    const activeHash =
+        window.location.hash === "#dispatch"
+            ? "#dispatch"
+            : "#rankings";
+
+    const links = document.querySelectorAll(
+        '.main-nav a[href="#rankings"], ' +
+        '.main-nav a[href="#dispatch"]'
+    );
+
+    links.forEach(link => {
+        const isActive =
+            link.getAttribute("href") === activeHash;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+window.addEventListener("hashchange", updateActiveNavigation);
+
 // Application entry point
 
+updateActiveNavigation();
 loadFeed();
