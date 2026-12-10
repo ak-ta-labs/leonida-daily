@@ -25,9 +25,9 @@ const CATEGORY_MAP = {
 // W-03: Platform labels
 
 const PLATFORM_MAP = {
-    youtube: "YouTube",
-    reddit: "Reddit",
-    web: "Web"
+    youtube: "Watch on YouTube",
+    reddit: "View on Reddit",
+    web: "Read on web"
 };
 // DOM references
 
@@ -148,17 +148,7 @@ function createBuzzCard(item) {
             )
         );
     }
-    // W-03: Platform label
 
-    if (Object.hasOwn(PLATFORM_MAP, item.platform)) {
-        tags.appendChild(
-            createElement(
-                "span",
-                "platform-label",
-                PLATFORM_MAP[item.platform]
-            )
-        );
-    }
     content.append(creator, title, tags);
 
     // Source link
@@ -166,10 +156,14 @@ function createBuzzCard(item) {
     const sourceUrl = safeUrl(item.url);
 
     if (sourceUrl) {
+        const sourceLabel = Object.hasOwn(PLATFORM_MAP, item.platform)
+            ? PLATFORM_MAP[item.platform]
+            : "View source";
+
         const sourceLink = createElement(
             "a",
             "source-link",
-            "Source Link ↗"
+            sourceLabel
         );
 
         sourceLink.href = sourceUrl;
@@ -202,7 +196,7 @@ function createBuzzCard(item) {
         const verified = createElement(
             "span",
             "verified-badge",
-            "VERIFIED"
+            "VERIFIED BUZZ"
         );
 
         verified.title = "Verified source";
@@ -225,9 +219,9 @@ function createBuzzCard(item) {
                     "trend-neutral";
 
         const trendText =
-            value > 0 ? `↗ +${value}%` :
-                value < 0 ? `↘ ${value}%` :
-                    "— 0%";
+            value > 0 ? `↗ +${value}% trend` :
+                value < 0 ? `↘ ${value}% trend` :
+                    "— 0% trend";
 
         metrics.appendChild(
             createElement(
