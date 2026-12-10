@@ -22,6 +22,13 @@ const CATEGORY_MAP = {
     }
 };
 
+// W-03: Platform labels
+
+const PLATFORM_MAP = {
+    youtube: "Watch on YouTube",
+    reddit: "View on Reddit",
+    web: "Read on web"
+};
 // DOM references
 
 const buzzList = document.getElementById("buzz-list");
@@ -56,7 +63,14 @@ function safeUrl(value) {
         return null;
     }
 }
+// W-03: Metric formatting
 
+function formatViews(value) {
+    return new Intl.NumberFormat("en-US", {
+        notation: "compact",
+        maximumFractionDigits: 1
+    }).format(value);
+}
 // Buzz rendering
 
 function createBuzzCard(item) {
@@ -142,10 +156,14 @@ function createBuzzCard(item) {
     const sourceUrl = safeUrl(item.url);
 
     if (sourceUrl) {
+        const sourceLabel = Object.hasOwn(PLATFORM_MAP, item.platform)
+            ? PLATFORM_MAP[item.platform]
+            : "View source";
+
         const sourceLink = createElement(
             "a",
             "source-link",
-            "Source Link ↗"
+            sourceLabel
         );
 
         sourceLink.href = sourceUrl;
@@ -155,7 +173,66 @@ function createBuzzCard(item) {
         content.appendChild(sourceLink);
     }
 
-    card.append(rank, thumbnail, content);
+    // W-03: Card metrics
+
+    const metrics = createElement("div", "card-metrics");
+    const metricTop = createElement("div", "metric-top");
+
+    // Views
+
+    if (Number.isFinite(item.views) && item.views >= 0) {
+        metricTop.appendChild(
+            createElement(
+                "span",
+                "metric-views",
+                `${formatViews(item.views)} views`
+            )
+        );
+    }
+
+    // Verified source
+
+    if (item.verified === true) {
+        const verified = createElement(
+            "span",
+            "verified-badge",
+            "VERIFIED BUZZ"
+        );
+
+        verified.title = "Verified source";
+
+        metricTop.appendChild(verified);
+    }
+
+    if (metricTop.childElementCount > 0) {
+        metrics.appendChild(metricTop);
+    }
+
+    // Engagement trend
+
+    if (Number.isFinite(item.trend_pct)) {
+        const value = item.trend_pct;
+
+        const trendClass =
+            value > 0 ? "trend-positive" :
+                value < 0 ? "trend-negative" :
+                    "trend-neutral";
+
+        const trendText =
+            value > 0 ? `↗ +${value}% trend` :
+                value < 0 ? `↘ ${value}% trend` :
+                    "— 0% trend";
+
+        metrics.appendChild(
+            createElement(
+                "span",
+                `metric-trend ${trendClass}`,
+                trendText
+            )
+        );
+    }
+
+    card.append(rank, thumbnail, content, metrics);
 
     return card;
 }
